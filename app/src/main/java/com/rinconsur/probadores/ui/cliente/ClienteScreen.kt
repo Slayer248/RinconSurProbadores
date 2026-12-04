@@ -1,5 +1,7 @@
 package com.rinconsur.probadores.ui.cliente
 
+import com.rinconsur.probadores.permisos.SolicitarPermisoNotificaciones
+import com.rinconsur.probadores.viewmodel.ClienteViewModel
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -29,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.rinconsur.probadores.data.local.entities.TurnoEntity
+import com.rinconsur.probadores.model.TurnoEntity
 import com.rinconsur.probadores.ui.theme.RetailDarkNavy
 import com.rinconsur.probadores.utils.NotificationHelper
 
@@ -45,27 +47,7 @@ fun ClienteScreen(
     var esPreferente by remember { mutableStateOf(false) }
     var turnoMensaje by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
 
-    // Solicitud de Permiso Runtime POST_NOTIFICATIONS (Android 13+ / API 33+)
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
-        if (isGranted) {
-            NotificationHelper.vibrar(context, 300L)
-        }
-    }
-
-    LaunchedEffect(Unit) {
-        NotificationHelper.crearCanalNotificaciones(context)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val hasPermission = ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED
-            if (!hasPermission) {
-                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
-    }
+    SolicitarPermisoNotificaciones()
 
     val probadores by viewModel.probadoresLiveData.observeAsState(initial = emptyList())
     val turnosEnEspera by viewModel.turnosEnEsperaLiveData.observeAsState(initial = emptyList())

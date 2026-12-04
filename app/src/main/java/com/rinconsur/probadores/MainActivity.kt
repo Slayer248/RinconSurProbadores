@@ -20,17 +20,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
-import com.rinconsur.probadores.ui.admin.AdminScreen
-import com.rinconsur.probadores.ui.asistente.AsistenteScreen
-import com.rinconsur.probadores.ui.auth.AvisoCambioContrasena
-import com.rinconsur.probadores.ui.auth.LoginScreen
-import com.rinconsur.probadores.ui.cliente.ClienteScreen
+import com.rinconsur.probadores.navigation.AppNavigation
+import com.rinconsur.probadores.navigation.Rutas
+import com.rinconsur.probadores.navigation.irALogin
 import com.rinconsur.probadores.ui.theme.RetailDarkNavy
 import com.rinconsur.probadores.ui.theme.RinconSurTheme
 
@@ -48,12 +42,12 @@ class MainActivity : ComponentActivity() {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
 
-                val showLogoutButton = (currentRoute?.startsWith("asistente") == true) || (currentRoute?.startsWith("admin") == true)
+                val showLogoutButton = (currentRoute?.startsWith(Rutas.ASISTENTE) == true) || (currentRoute?.startsWith(Rutas.ADMIN) == true)
 
                 Scaffold(
                     topBar = {
                         // El login tiene su propia cabecera centrada: se oculta la barra estándar
-                        if (currentRoute != null && currentRoute != "login") TopAppBar(
+                        if (currentRoute != null && currentRoute != Rutas.LOGIN) TopAppBar(
                             title = {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -80,9 +74,7 @@ class MainActivity : ComponentActivity() {
                                 if (showLogoutButton) {
                                     IconButton(
                                         onClick = {
-                                            navController.navigate("login") {
-                                                popUpTo("login") { inclusive = true }
-                                            }
+                                            navController.irALogin()
                                         }
                                     ) {
                                         Icon(
@@ -95,81 +87,12 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 ) { innerPadding ->
-                    NavHost(
+                    AppNavigation(
                         navController = navController,
-                        startDestination = "login",
+                        reingresoPendiente = reingresoPendiente,
+                        onReingresoConsumido = { reingresoPendiente = false },
                         modifier = Modifier.padding(innerPadding)
-                    ) {
-                        composable("login") {
-                            LoginScreen(
-                                onNavigateToCliente = { username ->
-                                    reingresoPendiente = false
-                                    navController.navigate("cliente/$username")
-                                },
-                                onNavigateToAsistente = { username ->
-                                    reingresoPendiente = false
-                                    navController.navigate("asistente/$username")
-                                },
-                                onNavigateToAdmin = { username ->
-                                    reingresoPendiente = false
-                                    navController.navigate("admin/$username")
-                                },
-                                autoReingresoPendiente = reingresoPendiente,
-                                onAutoReingresoConsumido = { reingresoPendiente = false }
-                            )
-                        }
-
-                        composable(
-                            route = "cliente/{username}",
-                            arguments = listOf(navArgument("username") { type = NavType.StringType })
-                        ) { backStackEntry ->
-                            val username = backStackEntry.arguments?.getString("username") ?: "Cliente"
-                            ClienteScreen(
-                                username = username,
-                                onNavigateToLogin = {
-                                    navController.navigate("login") {
-                                        popUpTo("login") { inclusive = true }
-                                    }
-                                }
-                            )
-                        }
-
-                        composable(
-                            route = "asistente/{username}",
-                            arguments = listOf(navArgument("username") { type = NavType.StringType })
-                        ) { backStackEntry ->
-                            val username = backStackEntry.arguments?.getString("username") ?: "Asistente"
-                            AsistenteScreen(
-                                username = username
-                            )
-                            AvisoCambioContrasena(
-                                username = username,
-                                onCerrarSesion = {
-                                    navController.navigate("login") {
-                                        popUpTo("login") { inclusive = true }
-                                    }
-                                }
-                            )
-                        }
-
-                        composable(
-                            route = "admin/{username}",
-                            arguments = listOf(navArgument("username") { type = NavType.StringType })
-                        ) { backStackEntry ->
-                            val username = backStackEntry.arguments?.getString("username") ?: "Admin"
-                            AdminScreen(
-                                username = username
-                            )
-                            AvisoCambioContrasena(
-                                username = username,
-                                onCerrarSesion = {
-                                    navController.navigate("login") {
-                                        popUpTo("login") { inclusive = true }
-                                    }
-                                }
-                            )
-                        }
-                    }
+                    )
                 }
             }
         }

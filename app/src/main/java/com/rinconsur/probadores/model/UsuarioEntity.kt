@@ -1,4 +1,4 @@
-package com.rinconsur.probadores.data.local.entities
+package com.rinconsur.probadores.model
 
 data class UsuarioEntity(
     val username: String, // Clave única de usuario

@@ -1,5 +1,7 @@
 package com.rinconsur.probadores.ui.asistente
 
+import com.rinconsur.probadores.ui.components.CampoContrasena
+import com.rinconsur.probadores.viewmodel.AsistenteViewModel
 import android.widget.Toast
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
@@ -27,8 +29,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.rinconsur.probadores.data.local.entities.ProbadorEntity
-import com.rinconsur.probadores.data.local.entities.TurnoEntity
+import com.rinconsur.probadores.model.ProbadorEntity
+import com.rinconsur.probadores.model.TurnoEntity
 
 @Composable
 fun AsistenteScreen(
@@ -272,13 +274,10 @@ fun AsistenteScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    OutlinedTextField(
+                    CampoContrasena(
                         value = passActual,
                         onValueChange = { passActual = it },
                         label = { Text("Contraseña Actual (Obligatoria)") },
-                        singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -361,40 +360,31 @@ fun AsistenteScreen(
                         modifier = Modifier.padding(bottom = 12.dp)
                     )
 
-                    OutlinedTextField(
+                    CampoContrasena(
                         value = passAnterior,
                         onValueChange = { passAnterior = it },
                         label = { Text("Contraseña Anterior") },
-                        singleLine = true,
                         enabled = !guardandoPass,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    OutlinedTextField(
+                    CampoContrasena(
                         value = passNueva,
                         onValueChange = { passNueva = it },
                         label = { Text("Nueva Contraseña (Min 8, mayús, minús, num, especial)") },
-                        singleLine = true,
                         enabled = !guardandoPass,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    OutlinedTextField(
+                    CampoContrasena(
                         value = passConfirmar,
                         onValueChange = { passConfirmar = it },
                         label = { Text("Vuelve a introducir la Nueva Contraseña") },
-                        singleLine = true,
                         enabled = !guardandoPass,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }

@@ -1,5 +1,7 @@
 package com.rinconsur.probadores.ui.admin
 
+import com.rinconsur.probadores.ui.components.CampoContrasena
+import com.rinconsur.probadores.viewmodel.AdminViewModel
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,8 +32,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.rinconsur.probadores.data.local.entities.ProbadorEntity
-import com.rinconsur.probadores.data.local.entities.UsuarioEntity
+import com.rinconsur.probadores.model.ProbadorEntity
+import com.rinconsur.probadores.model.UsuarioEntity
 import com.rinconsur.probadores.utils.PasswordValidator
 
 /** Acción pendiente de confirmación en el panel de administración. */
@@ -410,7 +412,7 @@ fun AdminScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    OutlinedTextField(
+                    CampoContrasena(
                         value = passActual,
                         onValueChange = {
                             passActual = it
@@ -420,12 +422,6 @@ fun AdminScreen(
                         label = { Text("Contraseña Actual (Obligatoria)") },
                         isError = passActualError != null,
                         supportingText = passActualError?.let { err -> { Text(err) } },
-                        trailingIcon = if (passActualError != null) {
-                            { Icon(Icons.Filled.Error, contentDescription = "Error", tint = MaterialTheme.colorScheme.error) }
-                        } else null,
-                        singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -519,7 +515,7 @@ fun AdminScreen(
                         }
                     }
 
-                    OutlinedTextField(
+                    CampoContrasena(
                         value = passAnterior,
                         onValueChange = {
                             passAnterior = it
@@ -529,19 +525,13 @@ fun AdminScreen(
                         label = { Text("Contraseña Anterior") },
                         isError = passAnteriorError != null,
                         supportingText = passAnteriorError?.let { err -> { Text(err) } },
-                        trailingIcon = if (passAnteriorError != null) {
-                            { Icon(Icons.Filled.Error, contentDescription = "Error", tint = MaterialTheme.colorScheme.error) }
-                        } else null,
-                        singleLine = true,
                         enabled = !guardandoPass,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    OutlinedTextField(
+                    CampoContrasena(
                         value = passNueva,
                         onValueChange = {
                             passNueva = it
@@ -551,19 +541,13 @@ fun AdminScreen(
                         label = { Text("Nueva Contraseña (Min 8, mayús, minús, num, especial)") },
                         isError = passNuevaError != null,
                         supportingText = passNuevaError?.let { err -> { Text(err) } },
-                        trailingIcon = if (passNuevaError != null) {
-                            { Icon(Icons.Filled.Error, contentDescription = "Error", tint = MaterialTheme.colorScheme.error) }
-                        } else null,
-                        singleLine = true,
                         enabled = !guardandoPass,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    OutlinedTextField(
+                    CampoContrasena(
                         value = passConfirmar,
                         onValueChange = {
                             passConfirmar = it
@@ -573,13 +557,7 @@ fun AdminScreen(
                         label = { Text("Vuelve a introducir la Nueva Contraseña") },
                         isError = passConfirmarError != null,
                         supportingText = passConfirmarError?.let { err -> { Text(err) } },
-                        trailingIcon = if (passConfirmarError != null) {
-                            { Icon(Icons.Filled.Error, contentDescription = "Error", tint = MaterialTheme.colorScheme.error) }
-                        } else null,
-                        singleLine = true,
                         enabled = !guardandoPass,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }

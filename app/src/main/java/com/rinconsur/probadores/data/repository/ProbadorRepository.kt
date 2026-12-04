@@ -1,6 +1,6 @@
 package com.rinconsur.probadores.data.repository
 
-import com.rinconsur.probadores.data.local.entities.ProbadorEntity
+import com.rinconsur.probadores.model.ProbadorEntity
 import com.rinconsur.probadores.data.remote.*
 
 interface ProbadorRepository {

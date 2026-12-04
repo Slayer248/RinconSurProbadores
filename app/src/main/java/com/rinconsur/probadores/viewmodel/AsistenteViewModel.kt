@@ -1,13 +1,13 @@
-package com.rinconsur.probadores.ui.asistente
+package com.rinconsur.probadores.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.rinconsur.probadores.data.local.entities.ProbadorEntity
-import com.rinconsur.probadores.data.local.entities.TurnoEntity
-import com.rinconsur.probadores.data.local.entities.UsuarioEntity
+import com.rinconsur.probadores.model.ProbadorEntity
+import com.rinconsur.probadores.model.TurnoEntity
+import com.rinconsur.probadores.model.UsuarioEntity
 import com.rinconsur.probadores.data.repository.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive

@@ -1,8 +1,8 @@
 package com.rinconsur.probadores.data.remote
 
-import com.rinconsur.probadores.data.local.entities.ProbadorEntity
-import com.rinconsur.probadores.data.local.entities.TurnoEntity
-import com.rinconsur.probadores.data.local.entities.UsuarioEntity
+import com.rinconsur.probadores.model.ProbadorEntity
+import com.rinconsur.probadores.model.TurnoEntity
+import com.rinconsur.probadores.model.UsuarioEntity
 
 // --- ROLES ---
 data class RolDto(

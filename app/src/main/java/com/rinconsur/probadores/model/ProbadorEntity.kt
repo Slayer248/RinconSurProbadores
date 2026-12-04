@@ -1,4 +1,4 @@
-package com.rinconsur.probadores.data.local.entities
+package com.rinconsur.probadores.model
 
 data class ProbadorEntity(
     val codigo: String,

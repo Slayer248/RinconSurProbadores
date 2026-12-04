@@ -1,6 +1,6 @@
 package com.rinconsur.probadores.data.repository
 
-import com.rinconsur.probadores.data.local.entities.TurnoEntity
+import com.rinconsur.probadores.model.TurnoEntity
 import com.rinconsur.probadores.data.remote.*
 
 interface TurnoRepository {

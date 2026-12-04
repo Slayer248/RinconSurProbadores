@@ -1,5 +1,7 @@
 package com.rinconsur.probadores.ui.auth
 
+import com.rinconsur.probadores.ui.components.CampoContrasena
+import com.rinconsur.probadores.viewmodel.LoginViewModel
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -379,7 +381,7 @@ fun LoginScreen(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        OutlinedTextField(
+                        CampoContrasena(
                             value = password,
                             onValueChange = {
                                 password = it
@@ -389,16 +391,7 @@ fun LoginScreen(
                             label = { Text("Contraseña") },
                             isError = passwordError != null,
                             supportingText = passwordError?.let { err -> { Text(err) } },
-                            trailingIcon = if (passwordError != null) {
-                                { Icon(Icons.Filled.Error, contentDescription = "Error", tint = MaterialTheme.colorScheme.error) }
-                            } else null,
-                            singleLine = true,
                             enabled = !cargandoLogin,
-                            visualTransformation = PasswordVisualTransformation(),
-                            keyboardOptions = KeyboardOptions(
-                                keyboardType = KeyboardType.Password,
-                                capitalization = KeyboardCapitalization.None
-                            ),
                             modifier = Modifier.fillMaxWidth()
                         )
 

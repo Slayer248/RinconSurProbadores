@@ -41,10 +41,13 @@ Pantalla (Compose) -> ViewModel -> Repository -> Servicio Retrofit -> API
 
 | Paquete | Contenido |
 |---|---|
-| `ui/` | Pantallas y ViewModels (`auth`, `cliente`, `asistente`, `admin`) y tema |
+| `model/` | Modelos de la app (`ProbadorEntity`, `TurnoEntity`, `UsuarioEntity`) |
+| `viewmodel/` | ViewModels (`LoginViewModel`, `ClienteViewModel`, `AsistenteViewModel`, `AdminViewModel`, `CambioContrasenaViewModel`) |
+| `ui/` | Pantallas Compose (`auth`, `cliente`, `asistente`, `admin`) y tema |
+| `navigation/` | Rutas (`Rutas`) y grafo de navegación (`AppNavigation`) |
+| `permisos/` | Permisos en tiempo de ejecución (notificaciones) |
 | `data/repository/` | Repositorios |
 | `data/remote/` | Servicios y clientes Retrofit, modelos de la API y manejo de errores |
-| `data/local/entities/` | Entidades que usa la app |
 | `utils/` | Validaciones, sesión, notificaciones y sugerencia del clima |
 
 **APIs nativas de Android:** notificaciones, vibración, permisos en tiempo de ejecución, `SharedPreferences` y `Toast`.
