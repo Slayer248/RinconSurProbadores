@@ -133,6 +133,7 @@ Usan **JUnit 4** y no necesitan el backend ni internet. En Windows:
 | `ModelosTest` | Texto de "Último uso" de un probador |
 | `SolicitudesTest` | Datos que se envían al crear, editar y cambiar contraseña |
 | `NetworkHelperTest` | Respuestas correctas y errores de la API |
+| `TurnoRepositoryTest` | Repositorio de turnos con la API simulada (éxito, conflicto, sin conexión y fila vacía vs. fallo de red) |
 | `PasswordValidatorTest` | Reglas de una contraseña segura |
 
 ## APK firmado
