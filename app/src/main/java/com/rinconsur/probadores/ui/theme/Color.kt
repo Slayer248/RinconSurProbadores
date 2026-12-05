@@ -34,3 +34,21 @@ val RetailOutlineLight = Color(0xFFE2E8F0)
 // Rojo promocional / Alertas / Estado Ocupado (Precios en oferta en Retail.cl)
 val RetailRed = Color(0xFFE53935)
 val RetailRedContainer = Color(0xFFFFEBEE)
+
+// ============================================================================
+// Uso: ButtonDefaults.buttonColors(containerColor = Azul, contentColor = Color.White)
+// Recuerda importar el color, por ejemplo: import com.rinconsur.probadores.ui.theme.Azul
+// ============================================================================
+val Verde = Color(0xFF2E7D32)
+val VerdeClaro = Color(0xFF66BB6A)
+val Azul = Color(0xFF1565C0)
+val AzulClaro = Color(0xFF42A5F5)
+val Naranja = Color(0xFFF57C00)
+val Amarillo = Color(0xFFFBC02D)        
+val Rosado = Color(0xFFD81B60)
+val Turquesa = Color(0xFF00897B)
+val Cafe = Color(0xFF6D4C41)
+val Negro = Color(0xFF121212)
+val Gris = Color(0xFF757575)
+val GrisClaro = Color(0xFFBDBDBD)
+val Blanco = Color(0xFFFFFFFF)
