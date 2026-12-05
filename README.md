@@ -1,6 +1,6 @@
 # Rincón Sur Probadores
 
-Aplicación móvil desarrollada en **Kotlin** con **Jetpack Compose** para gestionar los turnos y probadores de una tienda de retail. Se conecta a microservicios propios hechos en Spring Boot y consume una API externa del clima.
+Aplicación móvil desarrollada en **Kotlin** con **Jetpack Compose** para gestionar los turnos y probadores de una tienda de retail. Se conecta a microservicios propios hechos en Spring Boot.
 
 ## Integrantes
 - **Slayer248** - [@Slayer248](https://github.com/Slayer248)(los comit hechos por matias realmente los hice yo desde su computador)
@@ -17,7 +17,6 @@ Aplicación móvil desarrollada en **Kotlin** con **Jetpack Compose** para gesti
 - Ven los probadores libres, la fila de espera y el tiempo estimado.
 - Pueden cancelar su turno y reingresar a él si cierran la app.
 - Reciben una notificación con vibración al llegar a las posiciones 5, 3 y 1 de la fila (con la pantalla del cliente abierta).
-- En la pantalla de inicio ven el clima de Santiago con una sugerencia de qué probarse.
 
 **Asistentes**
 - Ven el estado de los probadores y la fila de espera, y cambian el estado de cada probador.
@@ -48,25 +47,11 @@ Pantalla (Compose) -> ViewModel -> Repository -> Servicio Retrofit -> API
 | `permisos/` | Permisos en tiempo de ejecución (notificaciones) |
 | `data/repository/` | Repositorios |
 | `data/remote/` | Servicios y clientes Retrofit, modelos de la API y manejo de errores |
-| `utils/` | Validaciones, sesión, notificaciones y sugerencia del clima |
+| `utils/` | Validaciones, sesión, notificaciones |
 
 **APIs nativas de Android:** notificaciones, vibración, permisos en tiempo de ejecución, `SharedPreferences` y `Toast`.
 
 ## Endpoints utilizados
-
-### API externa: Open-Meteo
-
-| Método | URL | Uso |
-|---|---|---|
-| GET | `https://api.open-meteo.com/v1/forecast?latitude=-33.45&longitude=-70.66&current=temperature_2m` | Temperatura actual de Santiago |
-
-No requiere clave para uso no comercial. La app la consulta directamente con Retrofit (`ClimaApi` y `ClimaClient`), sin pasar por los microservicios. Si falla, muestra "Clima no disponible" y el resto de la app sigue funcionando. Datos de [Open-Meteo.com](https://open-meteo.com/).
-
-| Temperatura | Sugerencia |
-|---|---|
-| Menos de 15 °C | Probarse un abrigo |
-| De 15 a 24 °C | Probarse algo cómodo |
-| Más de 24 °C | Probarse ropa ligera |
 
 ### Microservicios propios
 
@@ -102,7 +87,7 @@ La app se comunica solo con el **gateway** (puerto 8090), que envía cada solici
 ### Requisitos
 - Android Studio y un emulador o dispositivo con Android 7.0 (API 24) o superior.
 - Java 21 y MySQL en `localhost:3306` (para los microservicios).
-- Conexión a internet (para las dependencias y el clima).
+- Conexión a internet (para las dependencias).
 
 ### 1. Levantar los microservicios
 1. Clona el repositorio del backend:
@@ -148,9 +133,7 @@ Usan **JUnit 4** y no necesitan el backend ni internet. En Windows:
 | `ModelosTest` | Texto de "Último uso" de un probador |
 | `SolicitudesTest` | Datos que se envían al crear, editar y cambiar contraseña |
 | `NetworkHelperTest` | Respuestas correctas y errores de la API |
-| `ClimaRepositoryTest` | Repositorio del clima con la API externa simulada |
 | `PasswordValidatorTest` | Reglas de una contraseña segura |
-| `SugerenciaClimaTest` | Sugerencia según la temperatura |
 
 ## APK firmado
 
