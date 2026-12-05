@@ -39,12 +39,19 @@ val RetailRedContainer = Color(0xFFFFEBEE)
 // Uso: ButtonDefaults.buttonColors(containerColor = Azul, contentColor = Color.White)
 // Recuerda importar el color, por ejemplo: import com.rinconsur.probadores.ui.theme.Azul
 // ============================================================================
-val Verde = Color(0xFF2E7D32)
-val VerdeClaro = Color(0xFF66BB6A)
+
+// Colores primarios: rojo, azul y amarillo
+val Rojo = Color(0xFFD32F2F)
 val Azul = Color(0xFF1565C0)
-val AzulClaro = Color(0xFF42A5F5)
+val Amarillo = Color(0xFFFBC02D)
+
+
 val Naranja = Color(0xFFF57C00)
-val Amarillo = Color(0xFFFBC02D)        
+val Verde = Color(0xFF2E7D32)
+val Morado = Color(0xFF7B1FA2)
+
+
+// Otros colores
 val Rosado = Color(0xFFD81B60)
 val Turquesa = Color(0xFF00897B)
 val Cafe = Color(0xFF6D4C41)
