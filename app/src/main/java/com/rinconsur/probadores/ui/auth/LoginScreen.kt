@@ -298,6 +298,13 @@ fun LoginScreen(
                                     }
                                 }
                             },
+                            // EJEMPLO nivel B: los colores por defecto de un Button, escritos a mano.
+                            // Si borras este bloque "colors", el botón se ve igual (usa el tema).
+                            // Para cambiar SOLO este botón, cambia containerColor / contentColor.
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,   // fondo (primary del tema)
+                                contentColor = MaterialTheme.colorScheme.onPrimary    // texto (onPrimary del tema)
+                            ),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("Ingresar como Cliente")

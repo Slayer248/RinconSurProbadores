@@ -300,6 +300,9 @@ fun ClienteScreen(
                             Button(
                                 onClick = { mostrarDialogoCancelar = true },
                                 enabled = !cancelandoTurno,
+                                // EJEMPLO nivel B con los colores de la app: fondo azul marino (RetailDarkNavy).
+                                // Para ponerlo ROJO cambia los dos RetailDarkNavy por MaterialTheme.colorScheme.error
+                                // (el disabled lleva .copy(alpha = 0.5f) para verse apagado).
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = RetailDarkNavy,
                                     contentColor = Color.White,
@@ -419,6 +422,12 @@ fun ClienteScreen(
                         }
                     },
                     enabled = miTurnoActivo == null,
+                    // EJEMPLO nivel B con los colores de la app: los mismos que el botón usa por defecto del tema
+                    // (primary = fondo, onPrimary = texto). Cambia containerColor para cambiar SOLO este botón.
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(if (miTurnoActivo == null) "Solicitar Turno" else "Turno Activo Pendiente")
