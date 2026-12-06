@@ -145,6 +145,3 @@ Usan **JUnit 4** y no necesitan el backend ni internet. En Windows:
 | `TurnoRepositoryTest` | Repositorio de turnos con la API simulada (éxito, conflicto, sin conexión y fila vacía vs. fallo de red) |
 | `PasswordValidatorTest` | Reglas de una contraseña segura |
 
-## APK firmado
-
-_Pendiente: agregar la captura del APK firmado y del archivo `.jks`, y los pasos de generación._
