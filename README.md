@@ -3,6 +3,9 @@
 Aplicación móvil desarrollada en **Kotlin** con **Jetpack Compose** para gestionar los turnos y probadores de una tienda de retail. Se conecta a microservicios propios hechos en Spring Boot.
 
 ## Integrantes
+Cristhyan Silva y Diego Gaete.
+
+Cuentas de GitHub:
 - **Slayer248** - [@Slayer248](https://github.com/Slayer248)(los comit hechos por matias realmente los hice yo desde su computador)
 - **Mapache** - [@Mapachecs](https://github.com/Mapachecs)
 
@@ -19,16 +22,19 @@ Aplicación móvil desarrollada en **Kotlin** con **Jetpack Compose** para gesti
 - Reciben una notificación con vibración al llegar a las posiciones 5, 3 y 1 de la fila (con la pantalla del cliente abierta).
 
 **Asistentes**
-- Ven el estado de los probadores y la fila de espera, y cambian el estado de cada probador.
+- Ven el estado de los probadores y la fila de espera, actualizados cada 10 segundos.
+- Cambian el estado de cada probador (libre, ocupado, limpieza). Al ocuparlo se atiende al siguiente turno.
 - Modifican su perfil y su contraseña.
 
 **Administrador**
 - Crea, edita, bloquea y elimina cuentas.
-- Crea, bloquea y elimina probadores.
+- Crea, bloquea (con motivo opcional) y elimina probadores.
+- Modifica su perfil y su contraseña.
 - Al eliminar una cuenta o un probador, el backend guarda una copia en un microservicio de archivo.
 
 **Acceso**
 - Inicio de sesión de empleados y recuperación de contraseña por correo.
+- Con una contraseña temporal o inicial, la app obliga a crear una nueva.
 
 ## Arquitectura
 
@@ -86,6 +92,7 @@ La app se comunica solo con el **gateway** (puerto 8090), que envía cada solici
 
 ### Requisitos
 - Android Studio y un emulador o dispositivo con Android 7.0 (API 24) o superior.
+- JDK 17 para compilar la app (Kotlin 2.0.0, Android Gradle Plugin 8.13.2, Gradle 8.14.5, `compileSdk` 35).
 - Java 21 y MySQL en `localhost:3306` (para los microservicios).
 - Conexión a internet (para las dependencias).
 
@@ -119,6 +126,8 @@ Se configura en `BASE_URL`, dentro de `data/remote/RetrofitClient.kt`:
 | Otro PC o un celular en la misma red | `http://<IP del PC del backend>:8090/` |
 
 En el segundo caso, el firewall del PC del backend debe permitir el puerto 8090.
+
+El código trae una IP de red local (`http://192.168.1.86:8090/`): cámbiala por el valor que corresponda antes de ejecutar.
 
 ## Pruebas unitarias
 
